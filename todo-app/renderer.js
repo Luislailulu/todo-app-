@@ -1,13 +1,12 @@
 const fs = require('fs');
 const path = require('path');
 const dataFile = path.join(__dirname, 'data', 'todos.json');
+const _escDiv = document.createElement('div');
 
-// 跳转到历史页面
 document.getElementById('btn-history').addEventListener('click', () => {
   window.location.href = 'history.html';
 });
 
-// 添加事项
 document.getElementById('btn-add').addEventListener('click', () => {
   const title = document.getElementById('input-title').value.trim();
   const dueDate = document.getElementById('input-date').value;
@@ -29,7 +28,6 @@ document.getElementById('btn-add').addEventListener('click', () => {
   renderList();
 });
 
-// 切换完成状态
 function toggleTodo(id) {
   const todos = loadTodos();
   const todo = todos.find(t => t.id === id);
@@ -41,7 +39,6 @@ function toggleTodo(id) {
   }
 }
 
-// 加载数据
 function loadTodos() {
   try {
     return JSON.parse(fs.readFileSync(dataFile, 'utf-8'));
@@ -50,12 +47,10 @@ function loadTodos() {
   }
 }
 
-// 保存数据
 function saveTodos(todos) {
   fs.writeFileSync(dataFile, JSON.stringify(todos, null, 2), 'utf-8');
 }
 
-// 渲染待办列表
 function renderList() {
   const todos = loadTodos();
   const activeTodos = todos.filter(t => !t.completed);
@@ -81,10 +76,8 @@ function renderList() {
 }
 
 function escapeHtml(text) {
-  const div = document.createElement('div');
-  div.textContent = text;
-  return div.innerHTML;
+  _escDiv.textContent = text;
+  return _escDiv.innerHTML;
 }
 
-// 初始化渲染
 renderList();

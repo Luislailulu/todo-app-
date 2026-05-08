@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const dataFile = path.join(__dirname, 'data', 'todos.json');
+const _escDiv = document.createElement('div');
 
 document.getElementById('btn-back').addEventListener('click', () => {
   window.location.href = 'index.html';
@@ -43,9 +44,8 @@ function renderHistory() {
 }
 
 function escapeHtml(text) {
-  const div = document.createElement('div');
-  div.textContent = text;
-  return div.innerHTML;
+  _escDiv.textContent = text;
+  return _escDiv.innerHTML;
 }
 
 renderHistory();
