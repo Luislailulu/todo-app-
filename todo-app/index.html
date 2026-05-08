@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>待办事项</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>待办事项</h1>
+      <button id="btn-history" class="btn-link">历史记录</button>
+    </header>
+
+    <section class="form-section">
+      <div class="form-row">
+        <input type="text" id="input-title" placeholder="事项名称" maxlength="100">
+      </div>
+      <div class="form-row">
+        <input type="date" id="input-date">
+      </div>
+      <div class="form-row">
+        <button id="btn-add" class="btn-primary">添加事项</button>
+      </div>
+    </section>
+
+    <section class="list-section">
+      <h2>待办事项 (<span id="todo-count">0</span>)</h2>
+      <ul id="todo-list"></ul>
+    </section>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
