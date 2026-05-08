@@ -135,11 +135,6 @@ header h1 {
   color: #999;
 }
 
-.todo-item.completed .title {
-  text-decoration: line-through;
-  color: #bbb;
-}
-
 .todo-item.overdue .due-date {
   color: #ff4d4f;
   font-weight: 500;
